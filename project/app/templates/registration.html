@@ -1,0 +1,22 @@
+{% extends 'home.html' %}
+{% load static %}
+
+{% block title %}REGISTRATION PAGE!{% endblock %}
+
+
+{% block content %}
+{{key1}}
+{{key3}}
+
+<form action="{% url 'registration' %}" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    NAME: <input type="text" name="name"><br><br>
+    EMAIL: <input type="email" name="email"><br><br>
+    IMAGE: <input type="file" name="image"><br><br>
+    RESUME: <input type="file" name="resume"><br><br>
+    PASSWORD: <input type="password" name="password"><br><br>
+    CPASSWORD: <input type="password" name="cpassword"><br><br>
+    <input type="submit">
+</form>
+
+{% endblock %}

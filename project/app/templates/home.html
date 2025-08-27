@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>{% block title %} home page!{% endblock %} </title>
+
+</head>
+<body>
+    {% if data2 %}
+    <div class="first">
+        <div class="nav">
+    <a href="{% url 'home' %}">HOME</a>
+    <a href="{% url 'dashboard' pk=data2.id %}">DASHBOARD</a>
+    <a href="{% url 'logout' %}">LOGOUT</a>
+   
+    </div>
+    <div class="img">
+        
+        <img src="{{data2.image.url}}" class="img2">
+        <h1 class="welpge">welcome {{data2.name}}</h1>
+        <h1 class="emailpge">{{data2.email}}</h1>
+    </div>
+    </div>
+
+    {% else %}
+    <div class="first">
+        <div class="nav">
+    <a href="{% url 'home' %}">HOME</a>
+    <a href="">dashboard</a>
+    <a href="{% url 'login' %}">LOGIN</a>
+    <a href="{% url 'registration' %}">REGISTRATION</a>
+    </div>
+    </div>
+    {% endif %}
+    
+   
+   
+   
+    {% block content %}
+
+    <h1>home page!!!</h1>
+{% if data2 %}
+{{data2.id}}
+{% endif %}
+    
+    {% endblock %}
+
+</body>
+</html>
